@@ -1,4 +1,136 @@
-// Gr8 Component Types - Based on gr8-component-spec dataModels
+import type { ReactNode } from "react"
+
+export type ID = string
+
+export type AppKey = 'construction' | 'trading' | 'payments' | 'mentors'
+
+export interface CTA {
+  id: ID
+  label: string
+  href: string
+  variant?: 'primary' | 'secondary' | 'ghost'
+  analyticsId?: string
+  icon?: ReactNode
+}
+
+export interface Stat {
+  label: string
+  value: string
+  helper?: string
+}
+
+export interface MiniDashboardMetric {
+  id: ID
+  label: string
+  value: string
+  delta?: string
+  trend?: 'up' | 'down' | 'flat'
+}
+
+export interface MiniDashboardTimelinePoint {
+  id: ID
+  label: string
+  value: string
+  status: 'complete' | 'current' | 'upcoming'
+}
+
+export interface MiniDashboardAction {
+  id: ID
+  label: string
+  href: string
+}
+
+export interface MiniDashboard {
+  metrics: MiniDashboardMetric[]
+  timeline?: MiniDashboardTimelinePoint[]
+  actions?: MiniDashboardAction[]
+  emphasis?: string
+}
+
+export interface AppModule {
+  id: ID
+  key: AppKey
+  title: string
+  description: string
+  route: string
+  miniDashboard: MiniDashboard
+}
+
+export interface MentorProgram {
+  id: ID
+  title: string
+  seats: number
+  progress: number
+  leadMentor: { id: ID, name: string, avatar?: string, bio?: string }
+  topics: string[]
+}
+
+export interface EscrowTemplate {
+  id: ID
+  name: string
+  description: string
+  milestones: Array<{ id: ID, title: string, amountUsd: number, dueDate?: string }>
+  disputeWindowHours?: number
+  autoRelease?: boolean
+  sampleContractJSON?: Record<string, unknown>
+}
+
+export interface SignalFeedItem {
+  id: ID
+  createdAt: string
+  symbol: string
+  direction: 'long' | 'short' | 'flat'
+  confidence: number
+  source: 'mentor' | 'ai' | 'participant'
+  tags?: string[]
+  note?: string
+}
+
+export interface ProductHubCard {
+  id: ID
+  title: string
+  summary: string
+  metrics: MiniDashboardMetric[]
+  cta: CTA
+  type: AppKey
+  statusChip?: string
+  badge?: string
+  miniDashboard?: MiniDashboard
+}
+
+export interface HeroPaletteOption {
+  key: AppKey
+  label: string
+  description: string
+  metrics: MiniDashboardMetric[]
+  preview: {
+    heading: string
+    summary: string
+    highlights: string[]
+  }
+}
+
+// Hero component
+export interface HeroProps {
+  eyebrow: string
+  headline: string
+  subheadline: string
+  primaryCTA: CTA
+  secondaryCTA?: CTA
+  stats: Stat[]
+  palette: HeroPaletteOption[]
+}
+
+// Product hub
+export interface ProductHubProps {
+  eyebrow?: string
+  heading?: string
+  copy?: string
+  cards: ProductHubCard[]
+  analyticsSectionId?: string
+}
+
+// Legacy + additional types
 
 // Project types
 export interface Project {
@@ -51,7 +183,7 @@ export interface Annotation {
 export interface Contract {
   id: string
   projectId: string
-  terms: Record<string, any> // JSON contract terms
+  terms: Record<string, any>
   status: ContractStatus
   signatures: Signature[]
   escrowAccountId: string | null
@@ -80,60 +212,15 @@ export interface Invoice {
 
 export type InvoiceStatus = 'issued' | 'paid' | 'overdue' | 'refunded' | 'cancelled'
 
-// Component Prop Types - Based on gr8-component-spec components
-
-// NavBar component
+// Component Prop Types - existing sections
 export interface NavBarProps {
-  logo?: string | React.ReactNode
-  links: Array<{label: string, href: string, ariaLabel?: string}>
-  primaryCTA: {label: string, href: string}
-  userMenu?: {userId?: string, avatar?: string}
+  logo?: string | ReactNode
+  links: Array<{ label: string, href: string, ariaLabel?: string }>
+  primaryCTA: { label: string, href: string }
+  userMenu?: { userId?: string, avatar?: string }
   compact?: boolean
 }
 
-// Hero component
-export interface HeroProps {
-  eyebrow: string
-  headline: string
-  subheadline: string
-  primaryCTA: {label: string, href: string}
-  secondaryCTA?: {label: string, href: string}
-  stats: Array<{label: string, value: string}>
-  visual?: {
-    type: 'image' | 'video' | 'component'
-    src?: string
-    alt?: string
-  }
-}
-
-// ProductHub component
-export interface ProductHubProps {
-  products?: ProductCardData[]
-  columns?: number
-  filterOptions?: Array<{label: string, value: string}>
-}
-
-export interface ProductCardData {
-  id: string
-  name: string
-  tagline: string
-  description: string
-  icon: string | React.ComponentType<{className?: string}>
-  href: string
-  gradient: string
-  features: string[]
-  badge?: string | null
-  verified?: boolean
-}
-
-// ProductCard component
-export interface ProductCardProps {
-  data: ProductCardData
-  onPrimaryClick?: (product: ProductCardData) => void
-  onSecondaryClick?: (product: ProductCardData) => void
-}
-
-// HowItWorks component
 export interface HowItWorksProps {
   steps: Array<{
     stepNumber: number
@@ -143,18 +230,16 @@ export interface HowItWorksProps {
   }>
 }
 
-// FeaturesGrid component
 export interface FeaturesGridProps {
   features: Array<{
     title: string
     description: string
-    icon: string | React.ReactNode
+    icon: string | ReactNode
     highlight?: boolean
   }>
   columns?: number
 }
 
-// Testimonials component
 export interface TestimonialsProps {
   testimonials: Array<{
     quote: string
@@ -167,18 +252,16 @@ export interface TestimonialsProps {
   carousel?: boolean
 }
 
-// ScreenshotsShowcase component
 export interface ScreenshotsShowcaseProps {
   images: Array<{
     src: string
     alt: string
-    hotspots?: Array<{x: number, y: number, label: string}>
+    hotspots?: Array<{ x: number, y: number, label: string }>
   }>
   primaryImage?: number
   lightbox?: boolean
 }
 
-// PricingCard component
 export interface PricingCardProps {
   plans: Array<{
     id: string
@@ -189,37 +272,51 @@ export interface PricingCardProps {
     }
     features: string[]
     badge?: string
-    cta: {label: string, href: string}
+    cta: { label: string, href: string }
     highlight?: boolean
   }>
 }
 
-// CTASection component
 export interface CTASectionProps {
   headline: string
   subheadline: string
-  primaryCTA: {label: string, href: string}
-  secondaryCTA?: {label: string, href: string}
+  primaryCTA: { label: string, href: string }
+  secondaryCTA?: { label: string, href: string }
 }
 
-// Footer component
+export interface ProductCardData {
+  name: string
+  tagline: string
+  description: string
+  features: string[]
+  gradient: string
+  icon: string | React.ComponentType<{ className?: string }>
+  badge?: string
+  verified?: boolean
+  href: string
+}
+
+export interface ProductCardProps {
+  data: ProductCardData
+  onPrimaryClick?: (data: ProductCardData) => void
+  onSecondaryClick?: (data: ProductCardData) => void
+}
+
 export interface FooterProps {
   linkColumns: Array<{
     title: string
-    links: Array<{label: string, href: string}>
+    links: Array<{ label: string, href: string }>
   }>
   copyrightText: string
-  trustBadges: Array<string | React.ReactNode>
+  trustBadges: Array<string | ReactNode>
 }
 
-// ProjectStartWizard component
 export interface ProjectStartWizardProps {
   initialData?: Partial<Project>
   onSaveDraft?: (data: Partial<Project>) => void
   onComplete?: (project: Project) => void
 }
 
-// ContractModal component
 export interface ContractModalProps {
   contractDraft: Contract
   onSign?: (signature: Signature) => void
@@ -227,11 +324,10 @@ export interface ContractModalProps {
   onDownload?: () => void
 }
 
-// DashboardShell component
 export interface DashboardShellProps {
-  user: {id: string, name: string, role: string, avatar?: string}
-  workspace: {id: string, name: string}
-  notifications?: Array<{id: string, title: string, read: boolean}>
+  user: { id: string, name: string, role: string, avatar?: string }
+  workspace: { id: string, name: string }
+  notifications?: Array<{ id: string, title: string, read: boolean }>
   projectsSummary?: Array<{
     id: string
     title: string
@@ -240,7 +336,6 @@ export interface DashboardShellProps {
   }>
 }
 
-// EvidenceViewer component
 export interface EvidenceViewerProps {
   items: Array<{
     id: string
@@ -253,7 +348,6 @@ export interface EvidenceViewerProps {
   onApprove?: (itemId: string) => void
 }
 
-// DisputeConsole component
 export interface DisputeConsoleProps {
   cases: Array<{
     id: string
@@ -265,7 +359,6 @@ export interface DisputeConsoleProps {
   onResolve?: (caseId: string, resolution: any) => void
 }
 
-// User types
 export interface User {
   id: string
   name: string
@@ -276,7 +369,6 @@ export interface User {
   verified?: boolean
 }
 
-// Integration types
 export interface NilipeEndpoints {
   createContract: { method: 'POST', path: '/api/nilipe/contracts' }
   fundEscrow: { method: 'POST', path: '/api/nilipe/escrow/fund' }
@@ -291,5 +383,4 @@ export interface PaymentProvider {
   webhookUrl: string
 }
 
-// Motion variants type
 export type MotionVariantName = 'fadeUp' | 'scaleIn' | 'hoverLift'

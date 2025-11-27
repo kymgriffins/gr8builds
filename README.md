@@ -1,36 +1,51 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+## GR8 Ecosystem Experience
 
-## Getting Started
+This repo houses the GR8 ecosystem marketing/product hub: a responsive, animated SaaS surface that showcases construction, trading mentorship, and programmable payments modules. It runs on Next.js 14 with the App Router, framer-motion for orchestrated animations, and a shared design token + sample data layer.
 
-First, run the development server:
+### Project layout
+
+- `app/` – top-level shell, preview selector, and API stubs (soon).
+- `components/sections/` – marketing sections (hero, product hub, etc.).
+- `components/ui/` – composable UI primitives (command palette, 3D cards, mini dashboards, button).
+- `data/sample/` – JSON seed data for sections, smart contracts, and analytics demos.
+- `lib/` – design tokens, motion helpers, analytics stub, shared types, utilities.
+- `tests/unit/` – Jest + Testing Library suites with axe accessibility assertions.
+
+### Scripts
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install              # install dependencies
+npm run dev              # start the full site
+npm run lint             # lint via eslint
+npm test                 # run unit + accessibility tests
+npm run gr8:preview hero product-hub  # start dev server rendering select sections
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+`gr8:preview` sets `NEXT_PUBLIC_GR8_PREVIEW_SECTIONS` and launches `next dev`, so you can iterate on one or more sections in isolation (e.g., `hero,product-hub`).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Data + analytics
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- Hero + product hub consume JSON from `data/sample/*.json`. Update these files (or replace with API calls) to change copy, stats, or mini-dashboard states.
+- `lib/types.ts` defines `AppModule`, `HeroPaletteOption`, `ProductHubCard`, `EscrowTemplate`, etc., so sections stay type-safe.
+- `lib/analytics.ts` exposes a `track` helper that currently logs to the console; wire it to Segment, RudderStack, or your internal SDK when ready.
 
-## Learn More
+### Testing & QA
 
-To learn more about Next.js, take a look at the following resources:
+- Unit tests live in `tests/unit/*.test.tsx`. Each test renders the component with sample data, verifies interactions, and runs `jest-axe` for accessibility regressions.
+- Axe will fail CI if heading hierarchy or focus management regresses; keep this as part of your authoring workflow (`npm test -- --watch`).
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Previewing sections
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Use the preview CLI to focus on a subset of the experience:
 
-## Deploy on Vercel
+```bash
+npm run gr8:preview hero product-hub
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+The command sets `NEXT_PUBLIC_GR8_PREVIEW_SECTIONS="hero,product-hub"` so `app/page.tsx` renders only those slices alongside the shared chrome. Remove the env variable (or run `npm run dev`) to view the full site again.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### Next steps
+
+- Wire backend APIs under `app/api/*` to feed real smart-contract templates, trading signals, and mentor cohorts.
+- Continue migrating the remaining sections (Features, Use Cases, Security, Pricing, etc.) to the new UI primitives and sample data structure for full parity.
+- Swap `lib/analytics.ts` with your real telemetry layer and route CTA events plus section views to your data warehouse.

@@ -17,7 +17,7 @@ const stats = [
 
 export function TrustStrip() {
   return (
-    <section className="py-24 border-y border-border">
+    <section className="py-24 border-y border-white/12 bg-[#050505]">
       <div className="container">
         <div className="grid md:grid-cols-2 gap-12 items-center">
           {/* Trust logos */}
@@ -27,7 +27,7 @@ export function TrustStrip() {
             viewport={{ once: true }}
             className="flex items-center gap-8 overflow-hidden"
           >
-            <span className="text-text-muted font-medium text-sm whitespace-nowrap">
+            <span className="text-white/60 font-medium text-sm whitespace-nowrap">
               Trusted by:
             </span>
             <div className="flex items-center gap-6 overflow-hidden">
@@ -36,7 +36,7 @@ export function TrustStrip() {
                   key={company}
                   variants={fadeUp}
                   transition={{ delay: i * 0.1 }}
-                  className="text-primary font-semibold text-lg flex-shrink-0"
+                  className="text-white font-semibold text-lg flex-shrink-0"
                 >
                   {company}
                 </motion.div>
@@ -58,10 +58,10 @@ export function TrustStrip() {
                 transition={{ delay: i * 0.1 + 0.3 }}
                 className="text-center"
               >
-                <div className="text-2xl lg:text-3xl font-display font-bold text-primary mb-1">
+                <div className="text-2xl lg:text-3xl font-display font-bold text-white mb-1">
                   {stat.number}
                 </div>
-                <div className="text-sm text-text-muted">
+                <div className="text-sm text-white/60">
                   {stat.label}
                 </div>
               </motion.div>

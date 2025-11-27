@@ -1,145 +1,92 @@
-"use client"
+'use client'
 
-import { useState } from "react"
-import { motion } from "framer-motion"
-import { staggerContainer, prefersReducedMotion, getMotionVariant } from "@/lib/motion"
-import { Button } from "@/components/ui/button"
-import { ArrowRight } from "lucide-react"
-import { ProductCard } from "./product-card"
-import { ProductHubProps } from "@/lib/types"
-
-// Default products data
-const defaultProducts = [
-  {
-    id: "debuild",
-    name: "DeBuild",
-    tagline: "Construction & Real Estate Projects",
-    description: "End-to-end project management for construction and real estate with BOQ tracking, site management, compliance reporting, and automated milestone payments.",
-    icon: "🏗️",
-    href: "/products/debuild",
-    gradient: "from-accent to-accent/80",
-    features: ["BOQ", "Site Management", "Compliance", "Materials"],
-    badge: "Powered by Nilipe"
-  },
-
-  {
-    id: "devbuild",
-    name: "DevBuild",
-    tagline: "Software & Digital Project Delivery",
-    description: "Complete software development platform with agile boards, deployment automation, quality assurance, and client contract management for digital agencies.",
-    icon: "💻",
-    href: "/products/devbuild",
-    gradient: "from-info to-info/80",
-    features: ["Agile Boards", "Deployments", "QA", "Client Contracts"],
-    badge: "Top Rated"
-  },
-
-  {
-    id: "medbuild",
-    name: "MedBuild",
-    tagline: "Healthcare Infrastructure & Facility Projects",
-    description: "Specialized platform for healthcare construction and facility management with regulatory compliance, equipment tracking, safety protocols, and medical standards.",
-    icon: "🏥",
-    href: "/products/medbuild",
-    gradient: "from-warning to-warning/80",
-    features: ["Compliance", "Equipment", "Safety", "Protocols"],
-    badge: "Enterprise Grade"
-  },
-
-  {
-    id: "bizbuild",
-    name: "BizBuild",
-    tagline: "Business Operations & Procurement",
-    description: "Universal business operations platform serving hotels, schools, NGOs, manufacturing, agriculture, retail, and government departments with procurement, vendor management, and invoice processing.",
-    icon: "🏢",
-    href: "/products/bizbuild",
-    gradient: "from-accent-purple to-accent-purple/80",
-    features: ["Procurement", "Vendors", "Invoices", "Projects"],
-    badge: "New Release"
-  }
-]
+import { useEffect, useRef } from "react"
+import { motion, useInView } from "framer-motion"
+import { track } from "@/lib/analytics"
+import { fadeUp, staggerContainer } from "@/lib/motion"
+import type { ProductHubProps } from "@/lib/types"
 
 export function ProductHub({
-  products = defaultProducts,
-  columns = 2
-}: ProductHubProps = {}) {
-  const reduceMotion = prefersReducedMotion()
-  const textStagger = getMotionVariant('fadeUp', reduceMotion ? 0 : undefined)
-  const gridCols = `grid-cols-1 ${columns >= 2 ? 'md:grid-cols-2' : ''} ${columns >= 3 ? 'lg:grid-cols-3' : ''} ${columns >= 4 ? 'xl:grid-cols-4' : ''}`
+  eyebrow = "The suite",
+  heading = "Four apps. One calm surface.",
+  copy = "Curated experiences for construction, trading, payments, and mentorship. Each one feels bespoke; all of them share the same account, ledger, and language.",
+  cards,
+  analyticsSectionId = "product-hub"
+}: ProductHubProps) {
+  const sectionRef = useRef<HTMLElement>(null)
+  const inView = useInView(sectionRef, { once: true, amount: 0.3 })
 
-  const handleProductClick = (product: any) => {
-    console.log('Product clicked:', product)
-  }
+  useEffect(() => {
+    if (inView) {
+      track({ event: 'ui.section.view', section: analyticsSectionId })
+    }
+  }, [analyticsSectionId, inView])
 
   return (
-    <section className="py-32 bg-surface-light" style={{ gap: 'var(--grid-columnGapTwoCol)' }}>
-      <div className="container">
-        {/* Header */}
-        <motion.div
-          initial="hidden"
-          whileInView="show"
-          viewport={{ once: true, margin: "-100px" }}
-          variants={staggerContainer}
-          className="text-center mb-24"
-        >
-          <motion.p
-            variants={textStagger}
-            className="text-text-muted text-sm font-mono uppercase tracking-wider mb-4"
-          >
-            Our Solutions
+    <section ref={sectionRef} className="bg-[#050505] py-32 text-white">
+      <div className="mx-auto max-w-6xl px-4 md:px-8">
+        <motion.div className="text-center" variants={staggerContainer} initial="hidden" whileInView="show" viewport={{ once: true }}>
+          <motion.p variants={fadeUp} className="text-xs uppercase tracking-[0.4em] text-white/60">
+            {eyebrow}
           </motion.p>
-
-          <motion.h2
-            variants={textStagger}
-            className="text-h2 font-display font-bold text-primary mb-6"
-          >
-            Built for Every Industry, Backed by Nilipe
+          <motion.h2 variants={fadeUp} className="mt-4 text-3xl font-semibold sm:text-5xl">
+            {heading}
           </motion.h2>
-
-          <motion.p
-            variants={textStagger}
-            className="text-xl text-text-light max-w-3xl mx-auto"
-          >
-            Industry-specific platforms designed to solve real problems,
-            from construction sites to hospital wards, all powered by our
-            secure contract and payment ecosystem.
+          <motion.p variants={fadeUp} className="mx-auto mt-6 max-w-2xl text-lg text-white/70">
+            {copy}
           </motion.p>
         </motion.div>
 
-        {/* Products Grid */}
-        <motion.div
-          initial="hidden"
-          whileInView="show"
-          viewport={{ once: true, margin: "-50px" }}
-          variants={staggerContainer}
-          className={`grid ${gridCols} gap-8 mb-16`}
-          style={{ gap: 'var(--grid-columnGapTwoCol)' }}
-        >
-          {products.map((product, i) => (
-            <ProductCard
-              key={product.id}
-              data={product}
-              onPrimaryClick={handleProductClick}
-            />
-          ))}
-        </motion.div>
+        <div className="mt-20 space-y-24">
+          {cards.map((card, index) => (
+            <motion.div
+              key={card.id}
+              className="grid gap-10 md:grid-cols-2 md:items-center"
+              initial={{ opacity: 0, y: 40 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6, delay: index * 0.1 }}
+            >
+              <div className={index % 2 === 1 ? "md:order-2" : ""}>
+                <p className="text-xs uppercase tracking-[0.3em] text-white/60">{card.type}</p>
+                <h3 className="mt-4 text-4xl font-semibold text-white">{card.title}</h3>
+                <p className="mt-4 text-white/70">{card.summary}</p>
+                <div className="mt-8 space-y-4">
+                  {card.metrics.map(metric => (
+                    <div key={metric.id} className="flex items-center gap-3 text-sm text-white/90">
+                      <span className="text-white/40">•</span>
+                      <span className="font-medium">{metric.label}</span>
+                      <span className="ml-auto text-white">{metric.value}</span>
+                    </div>
+                  ))}
+                </div>
+                <button
+                  className="mt-10 text-sm font-semibold text-white underline underline-offset-4 hover:text-white/80"
+                  onClick={() => track({ event: 'cta.click', ctaId: card.cta.id, section: analyticsSectionId })}
+                >
+                  {card.cta.label}
+                </button>
+              </div>
 
-        {/* Bottom CTA */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ delay: reduceMotion ? 0 : 0.6 }}
-          viewport={{ once: true }}
-          className="text-center"
-        >
-          <Button
-            size="lg"
-            className="bg-gradient-to-r from-accent to-accent-purple text-white hover:scale-105 transition-transform px-12 py-4 text-lg rounded-2xl"
-          >
-            View All Products
-            <ArrowRight className="ml-2 h-5 w-5" />
-          </Button>
-        </motion.div>
+              <div className={`rounded-[40px] border border-white/12 bg-white/5 p-10 ${index % 2 === 1 ? "md:order-1" : ""}`}>
+                <div className="space-y-4 text-sm text-white/70">
+                  <p className="text-xs uppercase tracking-[0.3em] text-white/60">Snapshot</p>
+                  {card.miniDashboard?.timeline?.map(point => (
+                    <div key={point.id} className="flex items-center justify-between border-b border-white/20 pb-3">
+                      <span>{point.label}</span>
+                      <span className="text-white">{point.value}</span>
+                    </div>
+                  ))}
+                  {card.miniDashboard?.actions?.map(action => (
+                    <a key={action.id} href={action.href} className="block text-white hover:opacity-70">
+                      {action.label}
+                    </a>
+                  ))}
+                </div>
+              </div>
+            </motion.div>
+          ))}
+        </div>
       </div>
     </section>
   )

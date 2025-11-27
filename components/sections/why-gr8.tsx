@@ -30,7 +30,7 @@ const differentiators = [
 
 export function WhyGr8() {
   return (
-    <section className="py-32 bg-gradient-to-br from-accent/5 via-accent-purple/5 to-info/5">
+    <section className="py-32 bg-[#050505]">
       <div className="container">
         <motion.div
           initial="hidden"
@@ -41,21 +41,21 @@ export function WhyGr8() {
         >
           <motion.p
             variants={fadeUp}
-            className="text-accent text-sm font-mono uppercase tracking-wider mb-4"
+            className="text-white/60 text-sm font-mono uppercase tracking-wider mb-4"
           >
             Why Choose Gr8?
           </motion.p>
 
           <motion.h2
             variants={fadeUp}
-            className="text-h2 font-display font-bold text-primary mb-6"
+            className="text-h2 font-display font-bold text-white mb-6"
           >
             The Only Platform with Built-in Financial Protection
           </motion.h2>
 
           <motion.p
             variants={fadeUp}
-            className="text-xl text-text-light max-w-3xl mx-auto"
+            className="text-xl text-white/70 max-w-3xl mx-auto"
           >
             Other project management tools focus on collaboration. Gr8 focuses on
             what matters most: guaranteed payments, enforceable contracts, and
@@ -81,17 +81,17 @@ export function WhyGr8() {
                   transition: { duration: 0.6, delay: i * 0.1 }
                 }
               }}
-              className="bg-surface rounded-2xl p-8 border border-border"
+              className="bg-white/5 rounded-2xl p-8 border border-white/12"
             >
-              <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-accent/10 mb-6">
-                <item.icon className="w-7 h-7 text-accent" />
+              <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-white/10 mb-6">
+                <item.icon className="w-7 h-7 text-white" />
               </div>
 
-              <h3 className="text-xl font-display font-bold text-primary mb-4">
+              <h3 className="text-xl font-display font-bold text-white mb-4">
                 {item.title}
               </h3>
 
-              <p className="text-text-light leading-relaxed">
+              <p className="text-white/70 leading-relaxed">
                 {item.description}
               </p>
             </motion.div>
@@ -105,16 +105,16 @@ export function WhyGr8() {
           viewport={{ once: true }}
           className="text-center"
         >
-          <div className="bg-surface rounded-2xl p-12 border border-border max-w-4xl mx-auto">
-            <h3 className="text-2xl font-display font-bold text-primary mb-4">
+          <div className="bg-white text-black rounded-2xl p-12 border border-white/12 max-w-4xl mx-auto">
+            <h3 className="text-2xl font-display font-bold text-black mb-4">
               Ready to Start Your Protected Project?
             </h3>
-            <p className="text-text-light mb-8 text-lg">
+            <p className="text-gray-700 mb-8 text-lg">
               Join thousands of professionals who've eliminated payment risk from their projects.
             </p>
             <Button
               size="lg"
-              className="bg-gradient-to-r from-accent to-accent-purple text-white hover:scale-105 transition-transform px-12 py-4 text-lg rounded-2xl"
+              className="bg-black text-white hover:scale-105 transition-transform px-12 py-4 text-lg rounded-2xl"
             >
               Start Your First Project
               <ArrowRight className="ml-2 h-5 w-5" />

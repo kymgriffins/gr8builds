@@ -38,7 +38,7 @@ export function ProductCard({
         hover: reduceMotion ? {} : hoverLift.hover
       }}
       whileHover="hover"
-      className="group relative bg-surface border border-border overflow-hidden cursor-pointer"
+      className="group relative bg-white/5 border border-white/12 overflow-hidden cursor-pointer"
       style={{
         padding: 'var(--spacing-6)',
         borderRadius: 'var(--radii-radius-12)'
@@ -89,15 +89,15 @@ export function ProductCard({
         </div>
 
         {/* Title and tagline */}
-        <h3 className="text-2xl font-display font-bold text-primary mb-2">
+        <h3 className="text-2xl font-display font-bold text-white mb-2">
           {data.name}
         </h3>
-        <p className="text-lg text-primary/80 font-medium mb-6">
+        <p className="text-lg text-white/80 font-medium mb-6">
           {data.tagline}
         </p>
 
         {/* Description */}
-        <p className="text-text-light leading-relaxed mb-8 line-clamp-2">
+        <p className="text-white/70 leading-relaxed mb-8 line-clamp-2">
           {data.description}
         </p>
 
@@ -107,7 +107,7 @@ export function ProductCard({
             {data.features.slice(0, 2).map((feature, idx) => (
               <span
                 key={idx}
-                className="px-3 py-1 rounded-full bg-border text-sm text-text-muted font-medium"
+                className="px-3 py-1 rounded-full bg-white/10 text-sm text-white/70 font-medium"
               >
                 {feature}
               </span>
@@ -132,7 +132,7 @@ export function ProductCard({
             </Link>
           </Button>
 
-          <div className="text-text-muted text-sm" onClick={handleSecondaryClick}>
+          <div className="text-white/60 text-sm" onClick={handleSecondaryClick}>
             Free trial
           </div>
         </div>
@@ -140,7 +140,7 @@ export function ProductCard({
 
       {/* Hover overlay */}
       <div
-        className="absolute inset-0 bg-gradient-to-r from-accent/5 to-accent-purple/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+        className="absolute inset-0 bg-white/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
         aria-hidden="true"
       />
     </motion.article>

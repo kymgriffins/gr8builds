@@ -1,0 +1,92 @@
+[
+  {
+    "id": "card-construction",
+    "title": "Design & Build Control Tower",
+    "summary": "Milestones, inspections, and supplier payouts traced to one smart contract.",
+    "metrics": [
+      { "id": "metric-card-con-1", "label": "Active projects", "value": "34" },
+      { "id": "metric-card-con-2", "label": "Escrow secured", "value": "$6.2M" }
+    ],
+    "cta": { "id": "cta-card-construction", "label": "Open Project Hub", "href": "/workspace/construction" },
+    "type": "construction",
+    "statusChip": "Live",
+    "miniDashboard": {
+      "metrics": [
+        { "id": "metric-card-con-3", "label": "Approvals today", "value": "12", "trend": "up" }
+      ],
+      "timeline": [
+        { "id": "timeline-con-1", "label": "Foundation", "value": "complete", "status": "complete" },
+        { "id": "timeline-con-2", "label": "MEP install", "value": "in-flight", "status": "current" },
+        { "id": "timeline-con-3", "label": "Commissioning", "value": "up next", "status": "upcoming" }
+      ]
+    }
+  },
+  {
+    "id": "card-trading",
+    "title": "Trading Mentor Studio",
+    "summary": "Auto journal, course modules, and signal rooms with compliance tagging.",
+    "metrics": [
+      { "id": "metric-card-trade-1", "label": "Signals this week", "value": "86" },
+      { "id": "metric-card-trade-2", "label": "Students active", "value": "420" }
+    ],
+    "cta": { "id": "cta-card-trading", "label": "Enter Mentor Studio", "href": "/workspace/trading" },
+    "type": "trading",
+    "badge": "New",
+    "miniDashboard": {
+      "metrics": [
+        { "id": "metric-card-trade-3", "label": "Win rate", "value": "63%", "trend": "up" }
+      ],
+      "timeline": [
+        { "id": "timeline-trade-1", "label": "London open", "value": "synced", "status": "complete" },
+        { "id": "timeline-trade-2", "label": "NY session", "value": "live", "status": "current" },
+        { "id": "timeline-trade-3", "label": "Asia prep", "value": "queued", "status": "upcoming" }
+      ]
+    }
+  },
+  {
+    "id": "card-payments",
+    "title": "Payments Mesh + Escrow",
+    "summary": "Programmable escrow with milestone smart contracts and audit streaming.",
+    "metrics": [
+      { "id": "metric-card-pay-1", "label": "Escrows live", "value": "112" },
+      { "id": "metric-card-pay-2", "label": "Average release", "value": "<24h" }
+    ],
+    "cta": { "id": "cta-card-payments", "label": "Launch Escrow", "href": "/workspace/payments" },
+    "type": "payments",
+    "miniDashboard": {
+      "metrics": [
+        { "id": "metric-card-pay-3", "label": "Templates", "value": "45", "trend": "up" }
+      ],
+      "timeline": [
+        { "id": "timeline-pay-1", "label": "Draft", "value": "completed", "status": "complete" },
+        { "id": "timeline-pay-2", "label": "Fund", "value": "awaiting bank", "status": "current" },
+        { "id": "timeline-pay-3", "label": "Release", "value": "auto", "status": "upcoming" }
+      ],
+      "actions": [
+        { "id": "action-pay-1", "label": "Generate smart contract", "href": "/workspace/payments/create" }
+      ]
+    }
+  },
+  {
+    "id": "card-mentors",
+    "title": "Mentor & Client HQ",
+    "summary": "Applications, cohorts, payments, and accountability in one dashboard.",
+    "metrics": [
+      { "id": "metric-card-mentor-1", "label": "Cohorts running", "value": "9" },
+      { "id": "metric-card-mentor-2", "label": "Avg. completion", "value": "87%" }
+    ],
+    "cta": { "id": "cta-card-mentor", "label": "Review Cohorts", "href": "/workspace/mentors" },
+    "type": "mentors",
+    "miniDashboard": {
+      "metrics": [
+        { "id": "metric-card-mentor-3", "label": "Applications", "value": "132", "trend": "up" }
+      ],
+      "timeline": [
+        { "id": "timeline-mentor-1", "label": "Interviews", "value": "complete", "status": "complete" },
+        { "id": "timeline-mentor-2", "label": "Cohort onboarding", "value": "happening", "status": "current" },
+        { "id": "timeline-mentor-3", "label": "Signal sync", "value": "queued", "status": "upcoming" }
+      ]
+    }
+  }
+]
+

@@ -1,104 +1,51 @@
-"use client"
+'use client'
 
 import { motion } from "framer-motion"
 import { fadeUp, staggerContainer } from "@/lib/motion"
-import { Quote } from "lucide-react"
 
 const testimonials = [
   {
-    quote: "Finally, a platform that protects freelancers. No more unpaid work nightmares. Gr8 turned our development agency around completely.",
-    author: "Sarah Chen",
-    role: "CTO, DevCraft Agency",
-    industry: "Software Development"
+    quote: "We replaced six different tools and a battalion of spreadsheets. The experience feels more like a luxury product than enterprise software.",
+    author: "Sarah Chen · DevCraft"
   },
   {
-    quote: "Construction projects used to be payment hell. Now with automated escrow and blockchain contracts, we get paid on time, every time.",
-    author: "James Thompson",
-    role: "Project Manager, BuildRight Construction",
-    industry: "Construction"
+    quote: "Escrow funding, punch lists, mentor reviews—everything lives in one narrative. Payouts just arrive when the work does.",
+    author: "James Thompson · BuildRight"
   },
   {
-    quote: "The healthcare compliance features saved us countless hours. MedBuild handles all the regulatory requirements while we focus on patient care.",
-    author: "Dr. Maria Rodriguez",
-    role: "Facility Director, City General Hospital",
-    industry: "Healthcare"
+    quote: "Our traders teach, document, and settle inside the same calm interface. Compliance sleeps better, so we do too.",
+    author: "Dr. Maria Rodriguez · City General"
   }
 ]
 
 export function Testimonials() {
   return (
-    <section className="py-32 bg-surface">
-      <div className="container">
-        <motion.div
-          initial="hidden"
-          whileInView="show"
-          viewport={{ once: true, margin: "-100px" }}
-          variants={staggerContainer}
-          className="text-center mb-24"
-        >
-          <motion.p
-            variants={fadeUp}
-            className="text-accent text-sm font-mono uppercase tracking-wider mb-4"
-          >
-            Customer Success Stories
+    <section className="bg-[#050505] py-28 text-white">
+      <div className="mx-auto max-w-4xl px-4 text-center">
+        <motion.div variants={staggerContainer} initial="hidden" whileInView="show" viewport={{ once: true }}>
+          <motion.p variants={fadeUp} className="text-xs uppercase tracking-[0.4em] text-white/60">
+            Voices
           </motion.p>
-
-          <motion.h2
-            variants={fadeUp}
-            className="text-h2 font-display font-bold text-primary mb-6"
-          >
-            Trusted by Teams Worldwide
+          <motion.h2 variants={fadeUp} className="mt-4 text-4xl font-semibold">
+            People feel the difference
           </motion.h2>
-
-          <motion.p
-            variants={fadeUp}
-            className="text-xl text-text-light max-w-2xl mx-auto"
-          >
-            See how Gr8 has transformed project management for businesses
-            across construction, software, and healthcare industries.
-          </motion.p>
         </motion.div>
 
-        <motion.div
-          initial="hidden"
-          whileInView="show"
-          viewport={{ once: true, margin: "-50px" }}
-          variants={staggerContainer}
-          className="grid md:grid-cols-3 gap-8"
-        >
-          {testimonials.map((testimonial, i) => (
-            <motion.div
-              key={i}
-              variants={{
-                hidden: { opacity: 0, y: 30 },
-                show: {
-                  opacity: 1,
-                  y: 0,
-                  transition: { duration: 0.6, delay: i * 0.1 }
-                }
-              }}
-              className="bg-surface-light rounded-2xl p-8 border border-border relative"
+        <div className="mt-16 space-y-12">
+          {testimonials.map((testimonial, index) => (
+            <motion.blockquote
+              key={testimonial.author}
+              className="rounded-[32px] border border-white/12 bg-white/5 p-10 text-left text-lg text-white/90"
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: index * 0.1 }}
             >
-              <Quote className="w-8 h-8 text-accent/20 absolute top-6 right-6" />
-
-              <blockquote className="text-text-light mb-6 leading-relaxed">
-                "{testimonial.quote}"
-              </blockquote>
-
-              <div className="border-t border-border pt-4">
-                <div className="font-semibold text-primary">
-                  {testimonial.author}
-                </div>
-                <div className="text-sm text-text-muted">
-                  {testimonial.role}
-                </div>
-                <div className="text-xs text-accent mt-1">
-                  {testimonial.industry}
-                </div>
-              </div>
-            </motion.div>
+              “{testimonial.quote}”
+              <footer className="mt-6 text-sm font-semibold text-white/60">{testimonial.author}</footer>
+            </motion.blockquote>
           ))}
-        </motion.div>
+        </div>
       </div>
     </section>
   )

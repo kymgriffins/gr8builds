@@ -1,0 +1,81 @@
+{
+  "eyebrow": "Unified Execution Stack",
+  "headline": "Build, Learn, Pay — All under one roof.",
+  "subheadline": "Spin up construction, software, and trading workspaces with escrowed payments, mentor signals, and AI copilots baked in.",
+  "primaryCTA": {
+    "id": "cta-launch-workspace",
+    "label": "Launch Workspace",
+    "href": "/signup",
+    "variant": "primary",
+    "analyticsId": "hero_launch_workspace"
+  },
+  "secondaryCTA": {
+    "id": "cta-book-call",
+    "label": "Book Strategy Call",
+    "href": "/demo",
+    "variant": "secondary",
+    "analyticsId": "hero_book_call"
+  },
+  "stats": [
+    { "label": "projects escrowed", "value": "$82M", "helper": "Zero disputes" },
+    { "label": "mentors on platform", "value": "140+", "helper": "Global desks" },
+    { "label": "automation uptime", "value": "99.9%", "helper": "Audited quarterly" }
+  ],
+  "palette": [
+    {
+      "key": "construction",
+      "label": "Design & Build",
+      "description": "Smart contracts, inspections, and punch lists in one stream.",
+      "metrics": [
+        { "id": "metric-con-1", "label": "Milestone release rate", "value": "98%", "delta": "+12%", "trend": "up" },
+        { "id": "metric-con-2", "label": "Cycle time saved", "value": "14d", "trend": "up" }
+      ],
+      "preview": {
+        "heading": "Milestones auto-release when evidence is signed off.",
+        "summary": "Every deliverable references a smart contract clause and audit log.",
+        "highlights": [
+          "AI punch list reviewer",
+          "Escrow + lien waiver in one screen",
+          "Field updates sync back to HQ"
+        ]
+      }
+    },
+    {
+      "key": "trading",
+      "label": "Trading Mentorship",
+      "description": "Auto journal, course modules, and signal sharing.",
+      "metrics": [
+        { "id": "metric-trade-1", "label": "Signals shared weekly", "value": "320", "trend": "up" },
+        { "id": "metric-trade-2", "label": "Journal automation", "value": "90%", "trend": "up" }
+      ],
+      "preview": {
+        "heading": "Mentors stream trades with instant journaling.",
+        "summary": "Your book, coursework, and signal rooms stay perfectly synced.",
+        "highlights": [
+          "TradingView + MT5 ingestion",
+          "Course builder with quizzes",
+          "Compliance tagging baked in"
+        ]
+      }
+    },
+    {
+      "key": "payments",
+      "label": "Payments Mesh",
+      "description": "Programmable escrow and milestone smart contracts.",
+      "metrics": [
+        { "id": "metric-pay-1", "label": "Escrowed volume", "value": "$12.4M", "delta": "+24%", "trend": "up" },
+        { "id": "metric-pay-2", "label": "Template coverage", "value": "45+", "trend": "up" }
+      ],
+      "preview": {
+        "heading": "Authorize funds per deliverable.",
+        "summary": "Generate smart contracts per project, automate release, and keep every stakeholder synced.",
+        "highlights": [
+          "Escrow + arbitration controls",
+          "Audit log streaming out",
+          "Per-milestone smart contracts"
+        ]
+      }
+    }
+  ]
+}
+

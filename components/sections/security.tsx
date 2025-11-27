@@ -39,7 +39,7 @@ const securityFeatures = [
 
 export function Security() {
   return (
-    <section className="py-32 bg-surface">
+    <section className="py-32 bg-[#050505]">
       <div className="container">
         <motion.div
           initial="hidden"
@@ -50,21 +50,21 @@ export function Security() {
         >
           <motion.p
             variants={fadeUp}
-            className="text-accent text-sm font-mono uppercase tracking-wider mb-4"
+            className="text-white/60 text-sm font-mono uppercase tracking-wider mb-4"
           >
             Enterprise Security
           </motion.p>
 
           <motion.h2
             variants={fadeUp}
-            className="text-h2 font-display font-bold text-primary mb-6"
+            className="text-h2 font-display font-bold text-white mb-6"
           >
             Your Money and Data are Protected
           </motion.h2>
 
           <motion.p
             variants={fadeUp}
-            className="text-xl text-text-light max-w-3xl mx-auto"
+            className="text-xl text-white/70 max-w-3xl mx-auto"
           >
             When you handle multi-million dollar projects, security isn't optional.
             Our enterprise-grade protection ensures your contracts and payments
@@ -90,17 +90,17 @@ export function Security() {
                   transition: { duration: 0.6, delay: i * 0.1 }
                 }
               }}
-              className="bg-surface-light rounded-2xl p-8 border border-border hover:border-accent/20 transition-colors"
+              className="bg-white/5 rounded-2xl p-8 border border-white/12 hover:border-white/25 transition-colors"
             >
-              <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-accent/10 mb-6">
-                <feature.icon className="w-7 h-7 text-accent" />
+              <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-white/10 mb-6">
+                <feature.icon className="w-7 h-7 text-white" />
               </div>
 
-              <h3 className="text-xl font-display font-bold text-primary mb-4">
+              <h3 className="text-xl font-display font-bold text-white mb-4">
                 {feature.title}
               </h3>
 
-              <p className="text-text-light leading-relaxed">
+              <p className="text-white/70 leading-relaxed">
                 {feature.description}
               </p>
             </motion.div>
@@ -114,15 +114,15 @@ export function Security() {
           viewport={{ once: true }}
           className="text-center mt-16"
         >
-          <div className="bg-surface-light rounded-2xl p-8 border border-border max-w-2xl mx-auto">
-            <h3 className="text-xl font-display font-bold text-primary mb-4">
+          <div className="bg-white text-black rounded-2xl p-8 border border-white/12 max-w-2xl mx-auto">
+            <h3 className="text-xl font-display font-bold text-black mb-4">
               SOC 2 Type II Certified
             </h3>
-            <p className="text-text-light mb-6">
+            <p className="text-gray-700 mb-6">
               Our security practices are independently audited and certified,
               meeting the highest standards for financial data protection.
             </p>
-            <div className="flex justify-center gap-6 text-sm text-text-muted">
+            <div className="flex justify-center gap-6 text-sm text-gray-600">
               <span>🔒 SSL Encrypted</span>
               <span>🛡️ Multi-Factor Auth</span>
               <span>📊 Daily Backups</span>

@@ -1,40 +1,26 @@
-"use client"
+'use client'
 
 import { motion } from "framer-motion"
 import { Button } from "@/components/ui/button"
-import { ArrowRight } from "lucide-react"
 
 export function FinalCTA() {
   return (
-    <section className="py-24 bg-gradient-to-r from-accent to-accent-purple">
-      <div className="container">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="text-center"
-        >
-          <h2 className="text-3xl lg:text-4xl font-display font-bold text-white mb-6">
-            Start Your Next Project with Guaranteed Protection
-          </h2>
-
-          <p className="text-white/90 text-lg mb-8 max-w-2xl mx-auto">
-            Create your first project for free — no credit card required.
-            Experience the peace of mind that comes with legally protected,
-            automated payments.
+    <section className="bg-[#050505] py-28">
+      <div className="mx-auto max-w-4xl px-4 text-center">
+        <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
+          <p className="text-xs uppercase tracking-[0.4em] text-white/60">Takeoff</p>
+          <h2 className="mt-6 text-4xl font-semibold text-white">Bring all your work into one quiet place.</h2>
+          <p className="mx-auto mt-4 max-w-2xl text-lg text-white/70">
+            Start free, invite your crew, and feel what protected delivery actually feels like.
           </p>
-
-          <Button
-            size="lg"
-            className="bg-white text-accent hover:bg-white/90 hover:scale-105 transition-transform px-12 py-4 text-lg rounded-2xl font-semibold"
-          >
-            Get Started Free
-            <ArrowRight className="ml-2 h-5 w-5" />
-          </Button>
-
-          <p className="text-white/80 text-sm mt-4">
-            ⚡ Setup takes 4 minutes • 🔒 Full protection included
-          </p>
+          <div className="mt-10 flex flex-col items-center gap-4 sm:flex-row sm:justify-center">
+            <Button size="lg" className="rounded-full bg-white text-black hover:bg-white/90">
+              Launch workspace
+            </Button>
+            <button className="text-sm font-semibold text-white/70 underline underline-offset-4 hover:text-white">
+              Book a walkthrough
+            </button>
+          </div>
         </motion.div>
       </div>
     </section>

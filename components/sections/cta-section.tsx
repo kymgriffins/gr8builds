@@ -4,7 +4,7 @@ import { motion } from "framer-motion"
 import { Button } from "@/components/ui/button"
 import { ArrowRight } from "lucide-react"
 import { CTASectionProps } from "@/lib/types"
-import { prefersReducedMotion, getMotionVariant, ctaPulse } from "@/lib/motion"
+import { prefersReducedMotion, getMotionVariant } from "@/lib/motion"
 
 export function CTASection({
   headline,
@@ -13,11 +13,11 @@ export function CTASection({
   secondaryCTA
 }: CTASectionProps) {
   const reduceMotion = prefersReducedMotion()
-  const fadeVariant = getMotionVariant('fadeUp', reduceMotion ? 0 : undefined)
+  const fadeVariant = getMotionVariant('fadeUp', reduceMotion)
 
   return (
     <section
-      className="py-24 bg-gradient-to-r from-accent to-accent-purple"
+      className="py-24 bg-[#050505]"
       style={{ paddingTop: 'var(--spacing-16)', paddingBottom: 'var(--spacing-16)' }}
     >
       <div className="container">
@@ -48,7 +48,7 @@ export function CTASection({
           >
             <Button
               size="lg"
-              className="bg-white text-accent hover:bg-white/90 hover:scale-105 transition-transform px-12 py-4 text-lg rounded-2xl font-semibold"
+              className="bg-white text-black hover:bg-white/90 hover:scale-105 transition-transform px-12 py-4 text-lg rounded-2xl font-semibold"
               asChild
             >
               <a href={primaryCTA.href} aria-label={`Primary call to action: ${primaryCTA.label}`}>
@@ -61,7 +61,7 @@ export function CTASection({
               <Button
                 size="lg"
                 variant="outline"
-                className="border-white text-white hover:bg-white hover:text-accent px-12 py-4 text-lg rounded-2xl font-semibold"
+                className="border-white/25 text-white hover:bg-white/10 px-12 py-4 text-lg rounded-2xl font-semibold"
                 asChild
               >
                 <a href={secondaryCTA.href} aria-label={`Secondary call to action: ${secondaryCTA.label}`}>

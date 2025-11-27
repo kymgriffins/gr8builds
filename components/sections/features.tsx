@@ -69,7 +69,7 @@ const features = [
 
 export function Features() {
   return (
-    <section className="section-feature bg-surface-light">
+    <section className="section-feature bg-[#050505]">
       <div className="container content">
         <motion.div
           initial="hidden"
@@ -80,21 +80,21 @@ export function Features() {
         >
           <motion.p
             variants={fadeUp}
-            className="text-accent text-sm font-mono uppercase tracking-wider mb-4"
+            className="text-white/60 text-sm font-mono uppercase tracking-wider mb-4"
           >
             Core Features
           </motion.p>
 
           <motion.h2
             variants={fadeUp}
-            className="text-h2 font-display font-bold text-primary mb-6"
+            className="text-h2 font-display font-bold text-white mb-6"
           >
             Every Tool You Need for Project Success
           </motion.h2>
 
           <motion.p
             variants={fadeUp}
-            className="text-xl text-text-light max-w-2xl mx-auto"
+            className="text-xl text-white/70 max-w-2xl mx-auto"
           >
             Built specifically for the construction, development, and healthcare industries
             with features that reduce risk and accelerate delivery.
@@ -119,17 +119,17 @@ export function Features() {
                   transition: { duration: 0.6, delay: i * 0.04 }
                 }
               }}
-              className="bg-surface rounded-[20px] p-6 border border-border hover:border-accent/20 transition-colors"
+              className="bg-white/5 rounded-[20px] p-6 border border-white/12 hover:border-white/25 transition-colors"
             >
-              <div className={`inline-flex items-center justify-center w-12 h-12 rounded-xl bg-${feature.color}/10 mb-6`}>
-                <feature.icon className={`w-6 h-6 text-${feature.color}`} />
+              <div className="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-white/10 mb-6">
+                <feature.icon className="w-6 h-6 text-white" />
               </div>
 
-              <h3 className="text-xl font-display font-bold text-primary mb-3">
+              <h3 className="text-xl font-display font-bold text-white mb-3">
                 {feature.title}
               </h3>
 
-              <p className="text-text-light leading-relaxed">
+              <p className="text-white/70 leading-relaxed">
                 {feature.description}
               </p>
             </motion.div>

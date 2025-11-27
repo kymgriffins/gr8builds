@@ -1,6 +1,7 @@
-"use client"
+'use client'
 
 import * as React from "react"
+import { cn } from "@/lib/utils"
 
 interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: "default" | "outline" | "gradient"
@@ -9,8 +10,8 @@ interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
 }
 
 export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
-  ({ className = "", variant = "default", size = "sm", children, ...props }, ref) => {
-    const baseClasses = "inline-flex items-center justify-center whitespace-nowrap rounded-2xl font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent disabled:pointer-events-none disabled:opacity-50"
+  ({ className = "", variant = "default", size = "sm", asChild = false, children, type = "button", ...props }, ref) => {
+    const baseClasses = "inline-flex items-center justify-center whitespace-nowrap rounded-2xl font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-transparent focus-visible:ring-accent disabled:pointer-events-none disabled:opacity-50"
 
     const variantClasses = {
       default: "bg-primary text-white hover:bg-primary/90",
@@ -23,10 +24,21 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
       lg: "px-5 py-[18px] text-base"
     }
 
+    const mergedClassName = cn(baseClasses, variantClasses[variant], sizeClasses[size], className)
+
+    if (asChild && React.isValidElement(children)) {
+      const childProps = children.props as { className?: string }
+      return React.cloneElement(children, {
+        className: cn(childProps?.className, mergedClassName),
+        ...props
+      } as any)
+    }
+
     return (
       <button
         ref={ref}
-        className={`${baseClasses} ${variantClasses[variant]} ${sizeClasses[size]} ${className}`}
+        type={type}
+        className={mergedClassName}
         {...props}
       >
         {children}

@@ -50,7 +50,7 @@ const useCases = [
 
 export function UseCases() {
   return (
-    <section className="py-32 bg-surface">
+    <section className="py-32 bg-[#050505]">
       <div className="container">
         <motion.div
           initial="hidden"
@@ -61,14 +61,14 @@ export function UseCases() {
         >
           <motion.h2
             variants={fadeUp}
-            className="text-h2 font-display font-bold text-primary mb-6"
+            className="text-h2 font-display font-bold text-white mb-6"
           >
             Success Stories Across Industries
           </motion.h2>
 
           <motion.p
             variants={fadeUp}
-            className="text-xl text-text-light max-w-2xl mx-auto"
+            className="text-xl text-white/70 max-w-2xl mx-auto"
           >
             Whether you're building the next skyscraper, developing breakthrough software,
             or renovating a hospital, we have the tools to ensure your project succeeds.
@@ -93,34 +93,34 @@ export function UseCases() {
                   transition: { duration: 0.6, delay: i * 0.1 }
                 }
               }}
-              className="bg-surface-light rounded-2xl p-8 border border-border hover:border-accent/20 transition-colors"
+              className="bg-white/5 rounded-2xl p-8 border border-white/12 hover:border-white/25 transition-colors"
             >
-              <div className={`inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-${useCase.color}/10 mb-6`}>
-                <useCase.icon className={`w-7 h-7 text-${useCase.color}`} />
+              <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-white/10 mb-6">
+                <useCase.icon className="w-7 h-7 text-white" />
               </div>
 
-              <div className="font-bold text-lg text-primary mb-2">
+              <div className="font-bold text-lg text-white mb-2">
                 {useCase.tagline}
               </div>
 
-              <div className="text-red-600 font-semibold mb-3 text-sm">
+              <div className="text-white/60 font-semibold mb-3 text-sm">
                 Problem: {useCase.problem}
               </div>
 
-              <p className="text-accent font-semibold mb-4 text-base">
+              <p className="text-white/90 font-semibold mb-4 text-base">
                 {useCase.solution}
               </p>
 
               <ul className="space-y-2 mb-4">
                 {useCase.features.map((feature, idx) => (
-                  <li key={idx} className="text-sm text-text-muted flex items-center gap-2">
-                    <div className="w-1.5 h-1.5 rounded-full bg-accent" />
+                  <li key={idx} className="text-sm text-white/70 flex items-center gap-2">
+                    <div className="w-1.5 h-1.5 rounded-full bg-white" />
                     {feature}
                   </li>
                 ))}
               </ul>
 
-              <div className="text-green-600 font-bold text-sm">
+              <div className="text-white font-bold text-sm">
                 {useCase.outcome}
               </div>
             </motion.div>

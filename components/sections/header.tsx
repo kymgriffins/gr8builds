@@ -9,26 +9,26 @@ export function Header() {
   const [isOpen, setIsOpen] = useState(false)
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 bg-surface/80 backdrop-blur-md border-b border-border">
+    <header className="fixed top-0 left-0 right-0 z-50 bg-[#050505]/80 backdrop-blur-md border-b border-white/12">
       <nav className="container">
         <div className="flex items-center justify-between h-20">
           {/* Logo */}
-          <Link href="/" className="text-2xl font-display font-bold text-primary">
+          <Link href="/" className="text-2xl font-display font-bold text-white">
             Gr8
           </Link>
 
           {/* Desktop Navigation */}
           <div className="hidden md:flex items-center gap-5">
-            <Link href="#features" className="text-text-light hover:text-primary transition-colors">
+            <Link href="#features" className="text-white/70 hover:text-white transition-colors">
               Features
             </Link>
-            <Link href="#pricing" className="text-text-light hover:text-primary transition-colors">
+            <Link href="#pricing" className="text-white/70 hover:text-white transition-colors">
               Pricing
             </Link>
-            <Link href="#about" className="text-text-light hover:text-primary transition-colors">
+            <Link href="#about" className="text-white/70 hover:text-white transition-colors">
               About
             </Link>
-            <Link href="#contact" className="text-text-light hover:text-primary transition-colors">
+            <Link href="#contact" className="text-white/70 hover:text-white transition-colors">
               Contact
             </Link>
           </div>
@@ -45,7 +45,7 @@ export function Header() {
 
           {/* Mobile Menu Button */}
           <button
-            className="md:hidden p-2 text-text-light hover:text-primary"
+            className="md:hidden p-2 text-white/70 hover:text-white"
             onClick={() => setIsOpen(!isOpen)}
             aria-label="Toggle menu"
           >
@@ -55,17 +55,17 @@ export function Header() {
 
         {/* Mobile Navigation */}
         {isOpen && (
-          <div className="md:hidden py-6 border-t border-border space-y-4">
-            <Link href="#features" className="block text-text-light hover:text-primary transition-colors">
+          <div className="md:hidden py-6 border-t border-white/12 space-y-4 bg-[#050505]">
+            <Link href="#features" className="block text-white/70 hover:text-white transition-colors">
               Features
             </Link>
-            <Link href="#pricing" className="block text-text-light hover:text-primary transition-colors">
+            <Link href="#pricing" className="block text-white/70 hover:text-white transition-colors">
               Pricing
             </Link>
-            <Link href="#about" className="block text-text-light hover:text-primary transition-colors">
+            <Link href="#about" className="block text-white/70 hover:text-white transition-colors">
               About
             </Link>
-            <Link href="#contact" className="block text-text-light hover:text-primary transition-colors">
+            <Link href="#contact" className="block text-white/70 hover:text-white transition-colors">
               Contact
             </Link>
             <div className="pt-4 space-y-3">

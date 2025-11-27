@@ -1,131 +1,85 @@
-// Gr8 SaaS Platform Motion System - 2025 Specification
-// Exact variants matching gr8-component-spec motionVariantsMapping
+import { useEffect, useState } from "react"
+import type { Variants } from "framer-motion"
 
-import { Variants } from "framer-motion"
-
-// Ease functions as per motion specification
 const easeStandard = [0.2, 0.9, 0.3, 1] as const
 const easeSharp = [0.3, 0.7, 0, 1] as const
 const easeGentle = [0.22, 0.8, 0.3, 1] as const
 
+const reduceQuery = '(prefers-reduced-motion: reduce)'
+
 export const variants: Record<string, Variants> = {
   fadeUp: {
-    initial: { opacity: 0, y: 12 },
-    animate: { opacity: 1, y: 0, transition: { duration: 0.24, ease: easeStandard } },
-    exit: { opacity: 0, y: 8, transition: { duration: 0.16 } }
+    hidden: { opacity: 0, y: 12 },
+    show: { opacity: 1, y: 0, transition: { duration: 0.4, ease: easeStandard } },
+    exit: { opacity: 0, y: 8, transition: { duration: 0.24, ease: easeSharp } }
   },
-
   scaleIn: {
-    initial: { opacity: 0, scale: 0.98 },
-    animate: { opacity: 1, scale: 1, transition: { duration: 0.24, ease: easeGentle } },
-    exit: { opacity: 0, scale: 0.98 }
+    hidden: { opacity: 0, scale: 0.96 },
+    show: { opacity: 1, scale: 1, transition: { duration: 0.5, ease: easeGentle } },
+    exit: { opacity: 0, scale: 0.98, transition: { duration: 0.24, ease: easeSharp } }
   },
-
+  tiltFloat: {
+    animate: {
+      y: [0, -12, 0],
+      rotateX: [0, 6, 0],
+      rotateY: [0, -6, 0],
+      transition: { duration: 8, repeat: Infinity, ease: 'easeInOut' }
+    }
+  },
+  marquee: {
+    animate: {
+      x: ['0%', '-50%'],
+      transition: { duration: 18, repeat: Infinity, ease: 'linear' }
+    }
+  },
   hoverLift: {
-    hover: { y: -4, scale: 1.02, transition: { duration: 0.14 } }
+    hover: { y: -6, scale: 1.03, transition: { duration: 0.2, ease: easeGentle } }
   }
 }
 
-// Stagger variants for lists and sequences
-export const staggerContainer = {
+export const staggerContainer: Variants = {
   hidden: {},
   show: {
     transition: {
-      staggerChildren: 0.04,
-      duration: 0
+      staggerChildren: 0.06,
+      delayChildren: 0.05
     }
   }
 }
 
-// Modal animations (scaleIn with positioning)
-export const modal = {
-  initial: {
-    opacity: 0,
-    scale: 0.95,
-    y: 10
-  },
-  animate: {
-    opacity: 1,
-    scale: 1,
-    y: 0,
-    transition: {
-      duration: 0.24,
-      ease: easeStandard
-    }
-  },
-  exit: {
-    opacity: 0,
-    scale: 0.95,
-    y: 10,
-    transition: {
-      duration: 0.2,
-      ease: easeSharp
-    }
-  }
-}
-
-// Slide transitions for wizards and multi-step forms
-export const slideTransition = {
-  initial: { x: 30, opacity: 0 },
-  animate: { x: 0, opacity: 1, transition: { duration: 0.24, ease: easeStandard } },
-  exit: { x: -30, opacity: 0, transition: { duration: 0.16, ease: easeSharp } }
-}
-
-// Parallax layers for visual depth (respecting reduced motion)
-export const parallaxLayers = {
-  animate: {
-    y: [-10, 10],
-    transition: {
-      duration: 4,
-      repeat: Infinity,
-      repeatType: "mirror" as const,
-      ease: [0.22, 0.8, 0.3, 1] // easeGentle
-    }
-  }
-}
-
-// CTA pulse animation (8s period as spec)
-export const ctaPulse = {
-  animate: {
-    scale: [1, 1.03, 1],
-    transition: {
-      duration: 8,
-      repeat: Infinity,
-      ease: "easeInOut"
-    }
-  }
-}
-
-// Accessibility: reduced motion check (use in components)
 export const prefersReducedMotion = () => {
-  if (typeof window !== 'undefined') {
-    return window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  }
-  return false
+  if (typeof window === 'undefined') return false
+  return window.matchMedia(reduceQuery).matches
 }
 
-// Utility to get motion variant with reduced motion support
-export const getMotionVariant = (variantName: string, fallbackDuration = 0) => {
-  const motionVariant = variants[variantName]
-  const prefersReduce = prefersReducedMotion()
+export const usePrefersReducedMotion = () => {
+  const [prefersReduced, setPrefersReduced] = useState(prefersReducedMotion())
 
-  if (prefersReduce) {
-    // Return instant animation for reduced motion
-    return {
-      ...motionVariant,
-      animate: {
-        ...(motionVariant.animate as any),
-        transition: { ...(motionVariant.animate as any)?.transition, duration: fallbackDuration }
-      }
+  useEffect(() => {
+    const mql = window.matchMedia(reduceQuery)
+    const handler = () => setPrefersReduced(mql.matches)
+    mql.addEventListener('change', handler)
+    return () => mql.removeEventListener('change', handler)
+  }, [])
+
+  return prefersReduced
+}
+
+export const motionSafe = <T extends Variants>(variant: T, reduce: boolean): T => {
+  if (!reduce) return variant
+  const clone = { ...variant }
+  Object.keys(clone).forEach(key => {
+    const value = clone[key as keyof T]
+    if (typeof value === 'object' && value !== null && 'transition' in (value as Record<string, unknown>)) {
+      ;(clone[key as keyof T] as any).transition = { duration: 0 }
     }
-  }
-
-  return motionVariant
+  })
+  return clone
 }
 
-export type MotionVariantKeys = keyof typeof variants
+export const getMotionVariant = (name: keyof typeof variants, reduce = false) => motionSafe(variants[name], reduce)
 
-// Export direct variants for backward compatibility
 export const fadeUp = variants.fadeUp
 export const scaleIn = variants.scaleIn
+export const tiltFloat = variants.tiltFloat
 export const hoverLift = variants.hoverLift
