@@ -2,25 +2,228 @@
 
 :root {
   --background: #ffffff;
-  --foreground: #171717;
+  --foreground: #0f172a;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  /* Typography */
+  --font-display: 'Space Grotesk', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+  --font-body: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, 'SF Mono', Consolas, 'Liberation Mono', Menlo, Monaco, monospace;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  /* Gr8 Color Palette */
+  --color-primary: #0f172a;
+  --color-accent: #0ea5a4;
+  --color-accent-purple: #7c3aed;
+  --color-surface: #ffffff;
+  --color-surface-light: #f8fafc;
+  --color-surface-accent: #eef2ff;
+  --color-border: #e2e8f0;
+  --color-border-light: #f1f5f9;
+  --color-text: #1e293b;
+  --color-text-light: #64748b;
+  --color-text-muted: #94a3b8;
+  --color-info: #0369a1;
+  --color-warning: #f59e0b;
+  --color-danger: #ef4444;
+
+  /* Animation Timing */
+  --duration-short: 120ms;
+  --duration-medium: 240ms;
+  --duration-long: 480ms;
+
+  /* Easings */
+  --ease-standard: cubic-bezier(0.2, 0.9, 0.3, 1);
+  --ease-sharp: cubic-bezier(0.3, 0.7, 0, 1);
+  --ease-gentle: cubic-bezier(0.22, 0.8, 0.3, 1);
+
+  /* 2025 Spacing System */
+  --spacing-0_5: 2px;  /* --space-2 */
+  --spacing-1: 4px;    /* --space-4 */
+  --spacing-2: 8px;    /* --space-8 */
+  --spacing-3: 12px;   /* --space-12 */
+  --spacing-4: 16px;   /* --space-16 */
+  --spacing-5: 20px;   /* --space-20 */
+  --spacing-6: 24px;   /* --space-24 */
+  --spacing-8: 32px;   /* --space-32 */
+  --spacing-12: 48px;  /* --space-48 */
+  --spacing-16: 64px;  /* --space-64 */
+  --spacing-20: 80px;  /* --space-80 */
+  --spacing-30: 120px; /* --space-120 */
+
+  /* Container system */
+  --container-max: 1440px;
+  --content-max: 1280px;
+  --gutter-desktop: var(--spacing-8); /* 32px */
+  --gutter-tablet: var(--spacing-6);  /* 24px */
+  --gutter-mobile: var(--spacing-4);   /* 16px */
+
+  /* Component spacing */
+  --component-button-padding: 12px 20px;
+  --component-button-gap: var(--spacing-2); /* 8px */
+  --component-card-padding: var(--spacing-6); /* 24px */
+  --component-card-radius: 20px;
+  --component-card-gap: var(--spacing-3); /* 12px */
+  --component-input-padding: 14px 16px;
+  --component-input-gap: var(--spacing-4); /* 16px */
+  --component-nav-padding: var(--spacing-8); /* 32px */
+  --component-nav-link-gap: var(--spacing-5); /* 20px */
+  --component-nav-height: var(--spacing-20); /* 80px */
+  --component-modal-padding: var(--spacing-8); /* 32px */
+  --component-modal-gap: var(--spacing-4); /* 16px */
+
+  /* Section spacing */
+  --section-default-padding: var(--spacing-16); /* 64px */
+  --section-feature-padding: var(--spacing-20); /* 80px */
+  --section-hero-padding: var(--spacing-30); /* 120px */
+  --section-footer-padding: var(--spacing-16); /* 64px */
+  --section-gap: var(--spacing-8); /* 32px */
+
+  /* Typography spacing */
+  --typography-h1-margin: var(--spacing-6); /* 24px */
+  --typography-h2-margin: var(--spacing-5); /* 20px */
+  --typography-h3-margin: var(--spacing-4); /* 16px */
+  --typography-p-spacing: var(--spacing-3); /* 12px */
+  --typography-p-to-heading: var(--spacing-8); /* 32px */
+  --typography-list-item-gap: var(--spacing-2); /* 8px */
+  --typography-list-to-block: var(--spacing-5); /* 20px */
+
+  /* Grid spacing */
+  --grid-two-column-gap: var(--spacing-12); /* 48px */
+  --grid-three-column-gap: var(--spacing-8); /* 32px */
+  --grid-mosaic-tight: var(--spacing-6); /* 24px */
+  --grid-mosaic-spacious: var(--spacing-12); /* 48px */
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  margin: 0;
+  padding: 0;
+  line-height: 1.6;
+}
+
+/* Global reset for consistent spacing */
+* {
+  box-sizing: border-box;
+}
+
+/* Ensure proper section spacing */
+section {
+  margin: 0;
+}
+
+/* Container system for 2025 */
+.container {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding-left: var(--gutter-mobile);
+  padding-right: var(--gutter-mobile);
+}
+
+@media (min-width: 768px) {
+  .container {
+    padding-left: var(--gutter-tablet);
+    padding-right: var(--gutter-tablet);
+  }
+}
+
+@media (min-width: 1024px) {
+  .container {
+    padding-left: var(--gutter-desktop);
+    padding-right: var(--gutter-desktop);
+  }
+}
+
+/* Content wrapper with max width */
+.content {
+  max-width: var(--content-max);
+  margin: 0 auto;
+}
+
+/* Section spacing utilities */
+.section {
+  padding-top: var(--section-default-padding);
+  padding-bottom: var(--section-default-padding);
+}
+
+.section-feature {
+  padding-top: var(--section-feature-padding);
+  padding-bottom: var(--section-feature-padding);
+}
+
+.section-hero {
+  padding-top: var(--section-hero-padding);
+  padding-bottom: var(--section-hero-padding);
+}
+
+.section-footer {
+  padding-top: var(--section-footer-padding);
+  padding-bottom: var(--section-footer-padding);
+}
+
+/* Responsive section padding for mobile */
+@media (max-width: 767px) {
+  .section {
+    padding-top: var(--spacing-12); /* 48px */
+    padding-bottom: var(--spacing-12);
+  }
+
+  .section-feature {
+    padding-top: var(--spacing-16); /* 64px */
+    padding-bottom: var(--spacing-16);
+  }
+
+  .section-hero {
+    padding-top: var(--spacing-20); /* 80px */
+    padding-bottom: var(--spacing-20);
+  }
+}
+
+/* Grid system */
+.grid-two-col {
+  gap: var(--grid-two-column-gap);
+}
+
+.grid-three-col {
+  gap: var(--grid-three-column-gap);
+}
+
+.grid-mosaic-tight {
+  gap: var(--grid-mosaic-tight);
+}
+
+.grid-mosaic-spacious {
+  gap: var(--grid-mosaic-spacious);
+}
+
+/* Typography spacing */
+.prose h1 {
+  margin-bottom: var(--typography-h1-margin);
+}
+
+.prose h2 {
+  margin-bottom: var(--typography-h2-margin);
+}
+
+.prose h3 {
+  margin-bottom: var(--typography-h3-margin);
+}
+
+.prose p + h1,
+.prose p + h2,
+.prose p + h3,
+.prose p + h4,
+.prose p + p {
+  margin-top: var(--typography-p-to-heading);
+}
+
+.prose li {
+  margin-bottom: var(--typography-list-item-gap);
+}
+
+.prose ul + *,
+.prose ol + * {
+  margin-top: var(--typography-list-to-block);
 }
