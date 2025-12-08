@@ -135,29 +135,6 @@ Our **100-Automation Blueprint** powers seamless process orchestration across th
 
 ## Getting Started
 
-This repo serves as the foundation for building scalable, enterprise-grade automation solutions. You can:
 
-- Reference these automations to map your own workflows  
-- Build modular microservices or micro-frontends around the automation units  
-- Integrate via API or workflow management tools  
 
-## Next Steps
 
-If you want to see this blueprint as:  
-- A unified SaaS architecture overview  
-- JSON schema for API integration  
-- Next.js + Shadcn app scaffold with automation workflows  
-- Mono-repo folder structure by domains  
-- AI-agent-friendly automation topology  
-
-Please raise an Issue or submit a feature request.
-
-## Contact & Collaboration
-
-Gr8Builds powers the Business OS revolution. For demos, consulting, or partnership:  
-✉️ Email: contact@gr8builds.com  
-🌐 Website: https://www.gr8builds.com  
-
-***
-
-Would you like me to generate a companion JSON schema or a starter Next.js project scaffold for this automation blueprint?
