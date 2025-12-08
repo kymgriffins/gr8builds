@@ -1,4 +1,3 @@
-Here's a clean, professional GitHub README for Gr8Builds featuring the 100 business automations. It is designed to clearly communicate your automation capabilities and invite collaboration or usage by developers and partners.
 
 ***
 
